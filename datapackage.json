@@ -277,7 +277,7 @@
         },
         "transform": [
           {
-            "filter": "isValid(datum.health_spending_per_person_ppp) && datum.health_spending_per_person_ppp != null"
+            "filter": "datum.health_spending_per_person_ppp > 0"
           }
         ],
         "encoding": {
