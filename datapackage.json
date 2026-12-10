@@ -1,0 +1,373 @@
+{
+  "name": "health-spending-and-life-expectancy",
+  "title": "Health Spending and Life Expectancy",
+  "description": "Country-year health spending at purchasing power parity and life expectancy, 2000\u20132024. WHO and UN data via World Bank WDI; 192-country comparison for 2023.",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+      "title": "Creative Commons Attribution 4.0, with World Bank additional terms"
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Bank WDI: WHO GHED health expenditure and UN/NSO/Eurostat life expectancy",
+      "path": "https://api.worldbank.org/v2/source/2"
+    },
+    {
+      "title": "WHO Global Health Expenditure Database",
+      "path": "https://apps.who.int/nha/database"
+    },
+    {
+      "title": "UN World Population Prospects",
+      "path": "https://population.un.org/wpp/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10",
+    "gate": {
+      "resources": {
+        "country-year": {
+          "key": [
+            "country_code",
+            "year"
+          ],
+          "dateField": "year",
+          "minRows": 5000,
+          "maxKeyLoss": 0
+        },
+        "comparison": {
+          "key": [
+            "country_code",
+            "year"
+          ],
+          "minRows": 150
+        },
+        "selected-countries": {
+          "key": [
+            "country_code",
+            "year"
+          ],
+          "dateField": "year",
+          "minRows": 140,
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "country-year",
+      "path": "data/country-year.csv",
+      "title": "All countries and territories, 2000\u20132024",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "World Bank three-letter economy code; countries and territories only, no regional or income aggregates."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Economy name from WDI country metadata."
+          },
+          {
+            "name": "year",
+            "type": "year"
+          },
+          {
+            "name": "health_spending_per_person_ppp",
+            "type": "number",
+            "description": "Current health expenditure per capita, PPP, current international dollars. Not inflation adjusted. WDI SH.XPD.CHEX.PP.CD."
+          },
+          {
+            "name": "health_spending_pct_gdp",
+            "type": "number",
+            "description": "Current health expenditure as percent of GDP. Excludes capital investment. WDI SH.XPD.CHEX.GD.ZS."
+          },
+          {
+            "name": "life_expectancy_years",
+            "type": "number",
+            "description": "Life expectancy at birth, both sexes, years; period mortality measure. WDI SP.DYN.LE00.IN."
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "year"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "comparison",
+      "path": "data/comparison.csv",
+      "title": "Same-year comparison: 192 countries and territories in 2023",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "World Bank three-letter economy code; countries and territories only, no regional or income aggregates."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Economy name from WDI country metadata."
+          },
+          {
+            "name": "year",
+            "type": "year"
+          },
+          {
+            "name": "health_spending_per_person_ppp",
+            "type": "number",
+            "description": "Current health expenditure per capita, PPP, current international dollars. Not inflation adjusted. WDI SH.XPD.CHEX.PP.CD."
+          },
+          {
+            "name": "health_spending_pct_gdp",
+            "type": "number",
+            "description": "Current health expenditure as percent of GDP. Excludes capital investment. WDI SH.XPD.CHEX.GD.ZS."
+          },
+          {
+            "name": "life_expectancy_years",
+            "type": "number",
+            "description": "Life expectancy at birth, both sexes, years; period mortality measure. WDI SP.DYN.LE00.IN."
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "year"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "selected-countries",
+      "path": "data/selected-countries.csv",
+      "title": "Six selected countries over time",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "World Bank three-letter economy code; countries and territories only, no regional or income aggregates."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Economy name from WDI country metadata."
+          },
+          {
+            "name": "year",
+            "type": "year"
+          },
+          {
+            "name": "health_spending_per_person_ppp",
+            "type": "number",
+            "description": "Current health expenditure per capita, PPP, current international dollars. Not inflation adjusted. WDI SH.XPD.CHEX.PP.CD."
+          },
+          {
+            "name": "health_spending_pct_gdp",
+            "type": "number",
+            "description": "Current health expenditure as percent of GDP. Excludes capital investment. WDI SH.XPD.CHEX.GD.ZS."
+          },
+          {
+            "name": "life_expectancy_years",
+            "type": "number",
+            "description": "Life expectancy at birth, both sexes, years; period mortality measure. WDI SP.DYN.LE00.IN."
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "year"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "life-trends",
+      "title": "Life expectancy since 2000",
+      "resources": [
+        "selected-countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 360,
+        "mark": {
+          "type": "line"
+        },
+        "transform": [
+          {
+            "filter": "isValid(datum.life_expectancy_years) && datum.life_expectancy_years != null"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year",
+            "axis": {
+              "labelAngle": -45
+            }
+          },
+          "y": {
+            "field": "life_expectancy_years",
+            "type": "quantitative",
+            "title": "Life expectancy at birth (years)",
+            "scale": {
+              "zero": false
+            }
+          },
+          "color": {
+            "field": "country",
+            "type": "nominal",
+            "title": "Country"
+          },
+          "tooltip": [
+            {
+              "field": "country"
+            },
+            {
+              "field": "year"
+            },
+            {
+              "field": "life_expectancy_years",
+              "type": "quantitative",
+              "format": ",.1f"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "spending-trends",
+      "title": "Health spending since 2000 (current PPP dollars)",
+      "resources": [
+        "selected-countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 360,
+        "mark": {
+          "type": "line"
+        },
+        "transform": [
+          {
+            "filter": "isValid(datum.health_spending_per_person_ppp) && datum.health_spending_per_person_ppp != null"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "title": "Year",
+            "axis": {
+              "labelAngle": -45
+            }
+          },
+          "y": {
+            "field": "health_spending_per_person_ppp",
+            "type": "quantitative",
+            "title": "Current international dollars per person",
+            "scale": {
+              "zero": false
+            }
+          },
+          "color": {
+            "field": "country",
+            "type": "nominal",
+            "title": "Country"
+          },
+          "tooltip": [
+            {
+              "field": "country"
+            },
+            {
+              "field": "year"
+            },
+            {
+              "field": "health_spending_per_person_ppp",
+              "type": "quantitative",
+              "format": ",.1f"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "same-year-comparison",
+      "title": "Spending and life expectancy in 2023",
+      "resources": [
+        "comparison"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 360,
+        "mark": {
+          "type": "circle",
+          "size": 65,
+          "opacity": 0.7
+        },
+        "encoding": {
+          "x": {
+            "field": "health_spending_per_person_ppp",
+            "type": "quantitative",
+            "title": "Health spending per person (current PPP dollars)"
+          },
+          "y": {
+            "field": "life_expectancy_years",
+            "type": "quantitative",
+            "title": "Life expectancy at birth (years)",
+            "scale": {
+              "zero": false
+            }
+          },
+          "tooltip": [
+            {
+              "field": "country"
+            },
+            {
+              "field": "year"
+            },
+            {
+              "field": "health_spending_per_person_ppp",
+              "type": "quantitative",
+              "format": ",.0f"
+            },
+            {
+              "field": "life_expectancy_years",
+              "type": "quantitative",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

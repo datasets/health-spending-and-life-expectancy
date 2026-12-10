@@ -1,0 +1,79 @@
+[
+  {
+    "file": "archive/countries.json",
+    "url": "https://api.worldbank.org/v2/country?format=json&per_page=1000",
+    "retrieved": "2026-12-10T13:00:43.558Z",
+    "bytes": 113955,
+    "sha256": "99c199efc2fc2880c169eb611f5a32ba69adc0e225b83f54fe384a5d66ba2448",
+    "lastupdated": null
+  },
+  {
+    "file": "archive/spending-ppp.json",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.PP.CD?format=json&date=2000:2025&per_page=20000&source=2",
+    "retrieved": "2026-12-10T13:00:43.952Z",
+    "bytes": 1829195,
+    "sha256": "91ec94b1a48568a3cba6b1e5231260ee263575f1e4cff12164cc2f8a2f0021fc",
+    "lastupdated": "2026-11-11"
+  },
+  {
+    "file": "archive/spending-ppp-metadata.json",
+    "url": "https://api.worldbank.org/v2/indicator/SH.XPD.CHEX.PP.CD?format=json&source=2",
+    "retrieved": "2026-12-10T13:00:44.018Z",
+    "bytes": 547,
+    "sha256": "9ab014aabf371ce3bdc11ad8a0b081431e306d627da9dc0f53dd68d089d82a20",
+    "lastupdated": null
+  },
+  {
+    "file": "archive/spending-gdp.json",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.CHEX.GD.ZS?format=json&date=2000:2025&per_page=20000&source=2",
+    "retrieved": "2026-12-10T13:00:44.108Z",
+    "bytes": 1684698,
+    "sha256": "46581615c4607d8fa0698bfcf98c17c36a9d50c5abe59d537521e434f66774bb",
+    "lastupdated": "2026-11-11"
+  },
+  {
+    "file": "archive/spending-gdp-metadata.json",
+    "url": "https://api.worldbank.org/v2/indicator/SH.XPD.CHEX.GD.ZS?format=json&source=2",
+    "retrieved": "2026-12-10T13:00:44.163Z",
+    "bytes": 733,
+    "sha256": "cb5e886f95a04557929a38257085e6a03e98006e38e78c2e33d872ab84fc0f05",
+    "lastupdated": null
+  },
+  {
+    "file": "archive/life-expectancy.json",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.LE00.IN?format=json&date=2000:2025&per_page=20000&source=2",
+    "retrieved": "2026-12-10T13:00:44.262Z",
+    "bytes": 1577556,
+    "sha256": "701e51a7b7bd107ece6bec1d5976707241668a0f9c8c8fdbce045ce9f0460d57",
+    "lastupdated": "2026-11-11"
+  },
+  {
+    "file": "archive/life-expectancy-metadata.json",
+    "url": "https://api.worldbank.org/v2/indicator/SP.DYN.LE00.IN?format=json&source=2",
+    "retrieved": "2026-12-10T13:00:44.324Z",
+    "bytes": 969,
+    "sha256": "a39cb6fddfbbb953053690366243dffe77a266c4deae79c46ce5a06da9f5fc31",
+    "lastupdated": null
+  },
+  {
+    "file": "archive/spending-ppp-extended-metadata.json",
+    "url": "https://api.worldbank.org/v2/sources/2/series/SH.XPD.CHEX.PP.CD/metadata?format=json",
+    "retrieved": "2026-12-10T13:01:48.588801+00:00",
+    "bytes": 2558,
+    "sha256": "97ea26444209225f1915656d5a2170406cf49a015c78b96cb4ead0a3d499f63d"
+  },
+  {
+    "file": "archive/spending-gdp-extended-metadata.json",
+    "url": "https://api.worldbank.org/v2/sources/2/series/SH.XPD.CHEX.GD.ZS/metadata?format=json",
+    "retrieved": "2026-12-10T13:01:48.734639+00:00",
+    "bytes": 2451,
+    "sha256": "2547fce5ccbaa7b7d4ab9eb52510349d8fafa1cd6944f9cf570939765b27b367"
+  },
+  {
+    "file": "archive/life-expectancy-extended-metadata.json",
+    "url": "https://api.worldbank.org/v2/sources/2/series/SP.DYN.LE00.IN/metadata?format=json",
+    "retrieved": "2026-12-10T13:01:48.917133+00:00",
+    "bytes": 3497,
+    "sha256": "83d8ce9d276ba5fa1aad1846f135ec51b7bf5f7aff818b171c24945ed08acd68"
+  }
+]

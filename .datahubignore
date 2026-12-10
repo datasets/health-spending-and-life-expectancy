@@ -1,0 +1,8 @@
+archive/
+scripts/
+build.mjs
+.github/
+FACT.md
+PACK.md
+AGENTS.md
+node_modules/
