@@ -1,7 +1,7 @@
 {
   "name": "health-spending-and-life-expectancy",
-  "title": "Health Spending and Life Expectancy",
-  "description": "Country-year health spending at purchasing power parity and life expectancy, 2000\u20132024. WHO and UN data via World Bank WDI; 192-country comparison for 2023.",
+  "title": "Health spending and life expectancy",
+  "description": "Health spending per person and life expectancy for 217 countries, 2000–2024, from the World Bank. In 2023 the US spent about two and a half times as much per person as Japan, and Americans lived more than five years less.",
   "status": "structured",
   "licenses": [
     {
@@ -61,7 +61,7 @@
     {
       "name": "country-year",
       "path": "data/country-year.csv",
-      "title": "All countries and territories, 2000\u20132024",
+      "title": "All countries and territories, 2000–2024",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
@@ -205,8 +205,59 @@
   ],
   "views": [
     {
+      "name": "same-year-comparison",
+      "title": "More health spending goes with longer lives, up to a point (2023)",
+      "resources": [
+        "comparison"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 360,
+        "mark": {
+          "type": "circle",
+          "size": 65,
+          "opacity": 0.7
+        },
+        "encoding": {
+          "x": {
+            "field": "health_spending_per_person_ppp",
+            "type": "quantitative",
+            "title": "Health spending per person (PPP dollars)"
+          },
+          "y": {
+            "field": "life_expectancy_years",
+            "type": "quantitative",
+            "title": "Life expectancy at birth (years)",
+            "scale": {
+              "zero": false
+            }
+          },
+          "tooltip": [
+            {
+              "field": "country"
+            },
+            {
+              "field": "year"
+            },
+            {
+              "field": "health_spending_per_person_ppp",
+              "type": "quantitative",
+              "format": ",.0f"
+            },
+            {
+              "field": "life_expectancy_years",
+              "type": "quantitative",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    },
+    {
       "name": "life-trends",
-      "title": "Life expectancy since 2000",
+      "title": "Life expectancy: the US trails other rich countries",
       "resources": [
         "selected-countries"
       ],
@@ -226,10 +277,13 @@
         "encoding": {
           "x": {
             "field": "year",
-            "type": "ordinal",
-            "title": "Year",
+            "type": "quantitative",
+            "title": null,
             "axis": {
-              "labelAngle": -45
+              "format": "d"
+            },
+            "scale": {
+              "zero": false
             }
           },
           "y": {
@@ -263,7 +317,7 @@
     },
     {
       "name": "spending-trends",
-      "title": "Health spending since 2000 (current PPP dollars)",
+      "title": "Health spending per person: the US spends far more",
       "resources": [
         "selected-countries"
       ],
@@ -283,16 +337,19 @@
         "encoding": {
           "x": {
             "field": "year",
-            "type": "ordinal",
-            "title": "Year",
+            "type": "quantitative",
+            "title": null,
             "axis": {
-              "labelAngle": -45
+              "format": "d"
+            },
+            "scale": {
+              "zero": false
             }
           },
           "y": {
             "field": "health_spending_per_person_ppp",
             "type": "quantitative",
-            "title": "Current international dollars per person",
+            "title": "Dollars per person (purchasing power parity)",
             "scale": {
               "zero": false
             }
@@ -313,57 +370,6 @@
               "field": "health_spending_per_person_ppp",
               "type": "quantitative",
               "format": ",.1f"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "same-year-comparison",
-      "title": "Spending and life expectancy in 2023",
-      "resources": [
-        "comparison"
-      ],
-      "specType": "vega-lite",
-      "spec": {
-        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-        "width": "container",
-        "height": 360,
-        "mark": {
-          "type": "circle",
-          "size": 65,
-          "opacity": 0.7
-        },
-        "encoding": {
-          "x": {
-            "field": "health_spending_per_person_ppp",
-            "type": "quantitative",
-            "title": "Health spending per person (current PPP dollars)"
-          },
-          "y": {
-            "field": "life_expectancy_years",
-            "type": "quantitative",
-            "title": "Life expectancy at birth (years)",
-            "scale": {
-              "zero": false
-            }
-          },
-          "tooltip": [
-            {
-              "field": "country"
-            },
-            {
-              "field": "year"
-            },
-            {
-              "field": "health_spending_per_person_ppp",
-              "type": "quantitative",
-              "format": ",.0f"
-            },
-            {
-              "field": "life_expectancy_years",
-              "type": "quantitative",
-              "format": ".1f"
             }
           ]
         }
