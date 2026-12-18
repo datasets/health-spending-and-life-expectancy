@@ -1,4 +1,4 @@
-Health spending and life expectancy for 217 countries and territories, 2000–2024. The files pair purchasing-power-adjusted spending with life expectancy in the same year, using World Bank World Development Indicators. Health expenditure comes from WHO; life expectancy comes from the UN, national statistical offices and Eurostat.
+In 2023 the United States spent two and a half times as much per person on health as Japan ($13,500 against $5,400 at purchasing power parity), and Americans lived almost six years less (78 against 84). Health spending and life expectancy for 217 countries and territories, 2000–2024. The files pair purchasing-power-adjusted spending with life expectancy in the same year, using World Bank World Development Indicators. Health expenditure comes from WHO; life expectancy comes from the UN, national statistical offices and Eurostat.
 
 ## What stands out
 

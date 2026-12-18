@@ -1,7 +1,7 @@
 {
   "name": "health-spending-and-life-expectancy",
   "title": "Health spending and life expectancy",
-  "description": "Health spending per person and life expectancy for 217 countries, 2000–2024, from the World Bank. In 2023 the US spent about two and a half times as much per person as Japan, and Americans lived more than five years less.",
+  "description": "In 2023 the United States spent two and a half times as much per person on health as Japan ($13,500 against $5,400 at purchasing power parity), and Americans lived almost six years less (78 against 84). Health spending per person and life expectancy for 217 countries, 2000–2024, from the World Bank.",
   "status": "structured",
   "licenses": [
     {
@@ -218,7 +218,8 @@
         "mark": {
           "type": "circle",
           "size": 65,
-          "opacity": 0.7
+          "opacity": 0.7,
+          "color": "#111827"
         },
         "encoding": {
           "x": {
