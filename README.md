@@ -6,6 +6,10 @@ In 2023 the United States spent about 13,500 international dollars per person on
 
 The time series lets you follow each country through the pandemic and recovery rather than compare isolated latest values. The cross-country chart uses 2023, with matched spending and life-expectancy values for 192 countries and territories; only 22 have both in 2024 in this snapshot.
 
+## Stories from this data
+
+- [Why do the Japanese live five years longer than Americans?](https://datahub.io/blog/us-japan-life-gap): A Japanese baby born in 2024 could expect to reach 84 and an American one 79. People point to sushi, guns or the price of a doctor. We split the gap up by what people die of.
+
 ## Data
 
 | File | Contents |
